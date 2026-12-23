@@ -16,27 +16,22 @@ See [Puck](https://github.com/ecclesemma/puck) for an example of an ESP32-S3 bas
 
 ## Audio Specifications
 
-All audio is converted to an uncompressed PCM WAV format to simplify playback and minimize computational overhead on embedded devices.
-
 | Property | Specification |
-| -------- | ------------  |
-| Container| WAV (RIFF)    |
+| --- | --- |
+| Container | WAV (RIFF) |
 | Encoding | Signed 16-bit little-endian PCM |
-| Sample rate | 44,100 Hz  |
-| Channels | 1 (mono)      |
-| Bitrate  | 705.6 kbps    |
-| Storage  | ~5.29 MB/minute |
-| Metadata | RIFF INFO     |
+| Sample rate | 44,100 Hz |
+| Channels | 1 (mono) |
+| Bitrate | 705.6 kbps |
+| Storage | ~5.29 MB/minute |
+| Metadata | RIFF INFO |
 | Target integrated loudness | -18 LUFS |
 | Maximum true peak | -2 dBTP |
 
-Audio is downmixed to mono, resampled, and normalized during import. Existing metadata is preserved where supported. Procedurally generated ambient sounds are designed for seamless looping.
+Audio is downmixed to mono, resampled, and normalized during import. Normalization prioritizes the true peak ceiling while preserving source dynamic range. Tracks may fall below the target loudness to prevent excessive peaks.
 
-Loudness is normalized during preprocessing to provide a consistent baseline across the library while preserving source dynamic range where possible. Playback volume is managed by the target device.
+Playback volume is managed by the target device.
 
-## Metadata
-
-Spool organizes audio using embedded RIFF INFO metadata. Existing metadata is preserved during import where supported and automatically assigned to generated audio.
 
 ## Metadata
 
@@ -59,7 +54,7 @@ Spool organizes audio using embedded RIFF INFO metadata. Existing metadata is pr
 
 Cover art is optional and stored per album. Spool automatically extracts embedded artwork during import when available. Images may also be supplied manually.
 
-Artwork is center-cropped, resized to 192 × 192 pixels, and converted to raw RGB565 format for efficient display on embedded devices.
+Artwork is center-cropped, resized to 192 × 192 pixels, and converted to raw RGB565 format for efficient display on constrained devices.
 
 ### Library Index
 
@@ -82,7 +77,52 @@ System sounds are excluded from the library index and accessed directly by filen
 
 ## Installation
 
+## Requirements
+
+- Python 3+
+- [FFmpeg](https://ffmpeg.org/) (including FFprobe)
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp) for URL imports
+
 ## Usage
+
+Run commands from the root of the sound library.
+
+```sh
+python spool.py --help
+```
+
+### Import Audio
+
+Import audio from a local file or supported URL.
+
+```sh
+python spool.py import "song.mp3"
+python spool.py import "https://example.com/audio"
+```
+
+Spool retrieves available metadata and prompts for confirmation of the track title and artist. Press Enter to retain an existing value.
+
+Audio is converted, normalized, tagged, and saved to `music/`. Original local files remain unchanged.
+
+Use `-y` or `--yes` to accept extracted metadata without prompting.
+
+```sh
+python spool.py import "song.mp3" -y
+```
+
+### Inspect Audio
+
+Display track metadata without modifying the file.
+
+```sh
+python spool.py inspect "music/song.wav"
+```
+
+Use `--raw` to display detailed audio stream and container information from FFprobe.
+
+```sh
+python spool.py inspect "music/song.wav" --raw
+```
 
 ## License
 

@@ -1,0 +1,17 @@
+# User audio library and generated files
+/music/
+/library.json
+/temp/
+
+# Python
+*.py[cod]
+__pycache__/
+*.so
+.venv/
+
+# VS Code
+.vscode/
+
+# Operating System
+*.DS_Store
+Thumbs.db
