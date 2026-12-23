@@ -79,7 +79,7 @@ System sounds are excluded from the library index and accessed directly by filen
 
 ## Requirements
 
-- Python 3+
+- Python 3.10+
 - [FFmpeg](https://ffmpeg.org/) (including FFprobe)
 - [yt-dlp](https://github.com/yt-dlp/yt-dlp) for URL imports
 
@@ -123,6 +123,59 @@ Use `--raw` to display detailed audio stream and container information from FFpr
 ```sh
 python spool.py inspect "music/song.wav" --raw
 ```
+
+### List Tracks
+
+Display the music library, including track titles, artists, durations, and total playback time.
+
+```sh
+python spool.py list
+```
+
+Use `-f` or `--files` to include relative file paths.
+
+```sh
+python spool.py list --files
+```
+### Edit Metadata
+
+Edit track metadata interactively.
+
+```sh
+python spool.py edit "music/song.wav"
+```
+
+Press Enter to retain an existing value or enter `-` to clear an optional field. The track title is required, and the date added is read-only.
+
+Individual fields can also be updated directly.
+
+```sh
+python spool.py edit "music/song.wav" --title "Song Title" --artist "Artist"
+python spool.py edit "music/song.wav" --album "Album Title" --track 1
+python spool.py edit "music/song.wav" --genre "Jazz" --date "1962"
+python spool.py edit "music/song.wav" --comment "-"
+```
+
+Metadata changes preserve the original audio samples and filename.
+
+Replace or remove cover art.
+
+```sh
+python spool.py edit "music/song.wav" --artwork "cover.jpg"
+python spool.py edit "music/song.wav" --remove-artwork
+```
+
+Tracks belonging to the same album share cover art. Tracks without an album maintain individual artwork.
+
+### Rebuild the Library Index
+
+Reconstruct `library.json` from the audio files in `music/`.
+
+```sh
+python spool.py reindex
+```
+
+The library index is updated automatically when tracks are imported or edited. Reindexing is useful after manually adding, removing, or renaming files, or when restoring a missing index. It does not modify or convert audio files.
 
 ## License
 

@@ -1,7 +1,9 @@
 # User audio library and generated files
 /music/
-/library.json
 /temp/
+/artwork/
+library.json
+
 
 # Python
 *.py[cod]
@@ -15,3 +17,4 @@ __pycache__/
 # Operating System
 *.DS_Store
 Thumbs.db
+library.json
